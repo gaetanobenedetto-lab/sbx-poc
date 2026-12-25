@@ -14,6 +14,10 @@ class TestInSecondi(unittest.TestCase):
         with self.assertRaises(ValueError):
             in_secondi("")
 
+    def test_testo_extra_dopo_durata_valida(self):
+        with self.assertRaises(ValueError):
+            in_secondi("1h30mextra")
+
 
 if __name__ == "__main__":
     unittest.main()
