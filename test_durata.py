@@ -10,6 +10,10 @@ class TestInSecondi(unittest.TestCase):
     def test_ore_e_minuti(self):
         self.assertEqual(in_secondi("1h30m"), 5400)
 
+    def test_testo_con_caratteri_extra(self):
+        with self.assertRaises(ValueError):
+            in_secondi("1hxyz")
+
     def test_testo_vuoto(self):
         with self.assertRaises(ValueError):
             in_secondi("")
