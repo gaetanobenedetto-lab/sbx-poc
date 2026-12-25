@@ -8,9 +8,9 @@ UNITA = {"h": 3600, "m": 60, "s": 1}
 
 def in_secondi(testo):
     """Restituisce i secondi totali; solleva ValueError se il testo non è valido."""
-    parti = re.findall(r"(\d+)([hms])", testo)
-    if not parti:
+    if not re.fullmatch(r"(?:\d+[hms])+", testo):
         raise ValueError(f"durata non valida: {testo!r}")
+    parti = re.findall(r"(\d+)([hms])", testo)
     return sum(int(numero) * UNITA[unita] for numero, unita in parti)
 
 
