@@ -14,6 +14,10 @@ class TestInSecondi(unittest.TestCase):
         with self.assertRaises(ValueError):
             in_secondi("")
 
+    def test_testo_parziale_non_valido(self):
+        with self.assertRaises(ValueError):
+            in_secondi("1hxyz")
+
 
 if __name__ == "__main__":
     unittest.main()
